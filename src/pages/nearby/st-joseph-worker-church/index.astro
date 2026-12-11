@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Pacdal Circle, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("St. Joseph the Worker Parish Church" + ', ' + address);
+const route = "Mula Burnham Park, magpababa sa St. Joseph the Worker Parish Church sa Pacdal Circle.";
+const highlight = "Mula sa likod ng simbahan, pansinin ang hanay ng mga upuan at ang pagkakaayos ng kisame sa bandang altar.";
+const tip = "Kung may misa, manatiling tahimik at maghintay hanggang matapos bago magtanong tungkol sa pagkuha ng larawan.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagkuha ng larawan?', a: tip },
+	{ q: 'Saan mababasa ang mga pagsusuri?', a: 'Buksan ang Google Maps mula sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="St. Joseph the Worker Parish Church: Ruta at Gabay sa Pagbisita"
+	description="Itinatag noong 1959 ang parokya sa Pacdal. Sa loob, ang malawak na hanay ng mga upuan at ang bubong sa may altar ang magandang pagmasdan."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/St._Joseph_the_Worker_Parish_Church%2C_interior_panoramic_view.JPG/960px-St._Joseph_the_Worker_Parish_Church%2C_interior_panoramic_view.JPG"
+	heroAlt="St. Joseph the Worker Parish Church"
+	eyebrow="Kalapit na atraksyon"
+	h1="St. Joseph the Worker Parish Church"
+	intro="Itinatag noong 1959 ang parokya sa Pacdal. Sa loob, ang malawak na hanay ng mga upuan at ang bubong sa may altar ang magandang pagmasdan."
+	slug="nearby/st-joseph-worker-church"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pangangasiwa sa lugar: <a href="https://www.parishph.com/2022/07/st-jospeh-worker-parish-pacdal-baguio.html">Parokya ng St. Joseph the Worker, Diocese of Baguio</a>.</p>
+		<p class="mt-3"><a href={map}>{address} · Hanapin ang pasukan sa Google Maps</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.6/5 (417) na pagsusuri</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/st-joseph-the-worker-parish-church-adtv">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Yuniksu · <a href="https://commons.wikimedia.org/wiki/File:St._Joseph_the_Worker_Parish_Church%2C_interior_panoramic_view.JPG">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
