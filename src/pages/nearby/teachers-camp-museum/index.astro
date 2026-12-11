@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Teachers Camp Road, Baguio City";
+const map = "https://www.google.com/maps/search/?api=1&query=Teachers%E2%80%99%20Camp%20Museum%2C%20Teachers%20Camp%20Road%2C%20Baguio%20City&query_place_id=ChIJTzd-CAChkTMRMkg7ttESQNU";
+const route = "Mula Burnham Park, magpababa sa Teachers Camp Road at magtanong sa pasukan tungkol sa pagbisita sa museo.";
+const highlight = "Sundan ang itinurong ruta sa loob ng kampo. Sa museo, basahin ang mga paliwanag tungkol sa kampo at sa mga gurong gumamit nito.";
+const tip = "Paglabas, manatili sa bukás na daanan at magpaalam bago kumuha ng larawan ng anumang nakatakdang aktibidad.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: tip },
+	{ q: 'Saan makikita ang lokasyon at mga pagsusuri?', a: 'Buksan ang link sa Google Maps sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="Teachers’ Camp Museum: Gabay sa Pagbisita at Mapa"
+	description="Nasa loob ng Teachers’ Camp ang museo. Ang kampo ay nakalaan sa pagsasanay at pagtitipon ng mga guro, at makikita sa bakuran ang mga gusaling naglalarawan ng kasaysayan ng lugar."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Teacher%27s_Camp.JPG/960px-Teacher%27s_Camp.JPG"
+	heroAlt="Makasaysayang gusali sa loob ng Teachers’ Camp"
+	eyebrow="Kalapit na atraksyon"
+	h1="Teachers’ Camp Museum"
+	intro="Nasa loob ng Teachers’ Camp ang museo. Ang kampo ay nakalaan sa pagsasanay at pagtitipon ng mga guro, at makikita sa bakuran ang mga gusaling naglalarawan ng kasaysayan ng lugar."
+	slug="nearby/teachers-camp-museum"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pangangasiwa: <a href="https://www.deped.gov.ph/wp-content/uploads/DM_s2024_005.pdf#page=1">Department of Education</a>.</p>
+		<p class="mt-3"><a href={map}>{address} · Buksan ang lokasyon</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang Google Maps</a>.</p>
+		<p><strong>4.4/5 (93)</strong> · Mga pagsusuri sa Google Maps, <a href="https://dotryvisit.com/baguio/p/teachers-camp-museum-jmxv">pinagmulan ng bilang at iskor</a>, sinangguni noong Disyembre 2026.</p>
+		<p class="mt-3 text-sm">Makasaysayang gusali sa loob ng Teachers’ Camp · Larawan: <a href="https://commons.wikimedia.org/wiki/File:Teacher%27s_Camp.JPG">Nissip</a>.</p>
+	</section>
+</DetailLayout>
