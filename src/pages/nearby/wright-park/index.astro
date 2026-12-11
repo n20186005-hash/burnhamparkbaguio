@@ -37,6 +37,13 @@ const faqs = [
 	place={{ address: place.address, map }}
 	{faqs}
 >
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pinangangasiwaan ng <a href={place.source}>{place.manager}</a> ang lugar.</p>
+		<p class="mt-3">Ang pampublikong parke sa tapat ng The Mansion ay may dalawang magkaibang puntahan. Nasa itaas ang Pool of Pines at nasa ibabang bahagi malapit sa Pacdal ang lugar ng pagsakay sa kabayo.</p>
+		<p class="mt-3"><a href={map}>Hanapin ang pasukan sa Google Maps</a>.</p>
+	</section>
+
 	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
 		<h2>Impormasyon sa pagbisita</h2>
 		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
@@ -52,5 +59,13 @@ const faqs = [
 		<p class="mt-3">{place.tip}</p>
 		<p class="mt-3"><a href={map}>Buksan ang mapa at mga pagsusuri sa Google Maps</a></p>
 		<p class="mt-3 text-sm">Larawan ni {place.credit} · <a href={'https://commons.wikimedia.org/wiki/File:' + place.photo}>Wikimedia Commons</a></p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>Magsimula sa itaas na pasukan sa Romulo Drive.</li>
+			<li>Sa dulo ng pool, ihanay sa kuha ang mga puno sa magkabilang panig ng tubig.</li>
+			<li>Kung sasakay ng kabayo, bumaba sa hagdan patungong Pacdal o magpababa sa ibabang pasukan.</li>
+		</ol>
 	</section>
 </DetailLayout>
