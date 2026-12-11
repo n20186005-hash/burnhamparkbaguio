@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Harrison Road, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Baguio Night Market" + ', ' + address);
+const route = "Mula Burnham Park, lumabas sa Harrison Road at pumasok sa bukás na bahagi ng pamilihan sa gabi.";
+const highlight = "Dumaan muna sa mga puwesto ng damit, saka pumunta sa hanay ng pagkain. Pumili ng palatandaang madaling balikan kung magkakahiwalay ang grupo.";
+const tip = "Magpaalam kung kukuha ng malapitang larawan ng paninda. Para sa pangkalahatang kuha, tumabi sa bukás na gilid ng pasilyo.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagkuha ng larawan?', a: tip },
+	{ q: 'Saan mababasa ang mga pagsusuri?', a: 'Buksan ang Google Maps mula sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="Baguio Night Market: Ruta at Gabay sa Pagbisita"
+	description="Sa gabi, nagiging hanay ng mga puwesto ng damit at pagkain ang bahagi ng Harrison Road sa tabi ng Burnham Park."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Baguio_City_Night_Market.jpg/960px-Baguio_City_Night_Market.jpg"
+	heroAlt="Baguio Night Market"
+	eyebrow="Kalapit na atraksyon"
+	h1="Baguio Night Market"
+	intro="Sa gabi, nagiging hanay ng mga puwesto ng damit at pagkain ang bahagi ng Harrison Road sa tabi ng Burnham Park."
+	slug="nearby/baguio-night-market"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pangangasiwa sa lugar: <a href="https://baguioheraldexpressonline.com/night-market-operation-to-be-rationalized/">Pamahalaang Lungsod ng Baguio</a>.</p>
+		<p class="mt-3"><a href={map}>{address} · Hanapin ang pasukan sa Google Maps</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.3/5 (10,852) na pagsusuri</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/night-market-baguio-food-stalls-1x42">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni AveMariyuh · <a href="https://commons.wikimedia.org/wiki/File:Baguio_City_Night_Market.jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
