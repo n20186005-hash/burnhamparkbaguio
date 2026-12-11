@@ -1,0 +1,55 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Happy Glen Loop Road, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Emilio F. Aguinaldo Museum" + ', ' + address);
+const hours = "Tingnan ang nakapaskil na oras sa pasukan bago magplano ng pagbisita.";
+const route = "Mula Burnham Park, magpababa sa museo sa Happy Glen Loop Road. Hanapin ang karatula ng Emilio F. Aguinaldo Museum bago tumuloy sa pasukan.";
+const tip = "Kunan ang harapan mula sa ligtas na bahagi sa labas ng pasukan. Magpaalam muna bago kumuha ng larawan ng mga bagay sa loob.";
+const faqs = [
+	{ q: 'Saan ang pasukan?', a: address },
+	{ q: 'Kailan maaaring bumisita?', a: hours },
+	{ q: 'Paano pumunta mula sa Burnham Park?', a: route },
+	{ q: 'Ano ang dapat unahin sa loob?', a: "Basahin ang pagkakasunod-sunod ng mga pangyayari sa galeriya at pansinin kung paano inilalagay sa konteksto ang mga gamit at alaala ng pamilya." },
+	{ q: 'Saan magandang kumuha ng larawan?', a: tip },
+];
+---
+<DetailLayout
+	title="Emilio F. Aguinaldo Museum: Gabay sa Pagbisita at Mapa"
+	description="Tingnan ang kasaysayan ni Emilio Aguinaldo sa museong pinangangalagaan ng kanyang pamilya sa Happy Glen Loop."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Aguinaldo_Museum%2C_Baguio_City%2C_Nov_2026_(1).jpg/960px-Aguinaldo_Museum%2C_Baguio_City%2C_Nov_2026_(1).jpg"
+	heroAlt="Emilio F. Aguinaldo Museum sa Baguio"
+	eyebrow="Kalapit na atraksyon"
+	h1="Emilio F. Aguinaldo Museum"
+	intro="Tingnan ang kasaysayan ni Emilio Aguinaldo sa museong pinangangalagaan ng kanyang pamilya sa Happy Glen Loop."
+	slug="nearby/aguinaldo-museum"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pinangangasiwaan ng <a href="https://www.pna.gov.ph/index.php/articles/1038138">Pamilya ni Emilio Aguinaldo</a> ang lugar.</p>
+		<p class="mt-3">Basahin ang pagkakasunod-sunod ng mga pangyayari sa galeriya at pansinin kung paano inilalagay sa konteksto ang mga gamit at alaala ng pamilya.</p>
+		<p class="mt-3"><a href={map}>Hanapin ang pasukan sa Google Maps</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pasukan</dt><dd><a href={map}>{address}</a></dd></div>
+			<div><dt class="font-bold">Oras ng pagbisita</dt><dd>{hours}</dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>Basahin ang pagkakasunod-sunod ng mga pangyayari sa galeriya at pansinin kung paano inilalagay sa konteksto ang mga gamit at alaala ng pamilya.</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.4/5 (69 pagsusuri)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/emilio-f-aguinaldo-museum-2hyu">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Ralff Nestor Nacor · <a href="https://commons.wikimedia.org/wiki/File:Aguinaldo_Museum%2C_Baguio_City%2C_Nov_2026_(1).jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+	</section>
+</DetailLayout>
