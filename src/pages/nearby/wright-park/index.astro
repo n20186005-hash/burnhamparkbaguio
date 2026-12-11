@@ -1,0 +1,56 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const place = {
+  "name": "Wright Park",
+  "address": "Romulo Drive, Baguio City",
+  "manager": "Pamahalaang Lungsod ng Baguio",
+  "source": "https://wrightpark.org/en/opening-hours/",
+  "credit": "Calcyferrr",
+  "photo": "Wright_Park_Baguio_City.jpg",
+  "rating": "4.4/5 (humigit-kumulang 8,100), Wright Park visitor guide, Oktubre 2026",
+  "ratingSource": "https://wrightpark.org/en/opening-hours/",
+  "intro": "Maglakad sa tabi ng Pool of Pines sa Wright Park. Kapag maaliwalas ang umaga, makikita sa tubig ang hanay ng mga puno at ang tanawin patungong The Mansion.",
+  "transport": "Mula Burnham Park, magpababa sa Romulo Drive sa tapat ng The Mansion para sa itaas na pasukan. Para sa sakayan ng kabayo, dumaan sa mababang pasukan malapit sa Pacdal.",
+  "walk": "Dumaan sa tabi ng tubig at kunan ang hanay ng mga puno mula sa dulo ng pool. Kung may kasamang hirap sa hagdan, bumalik sa pasukan sa Romulo Drive.",
+  "fee": "Libre ang paglalakad sa tabi ng Pool of Pines. Hiwalay ang bayad sa pagsakay sa kabayo.",
+  "tip": "Pumunta sa umaga para sa maaliwalas na lakad. Mag-ingat sa madulas na hagdan pagkatapos umulan."
+};
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ', ' + place.address);
+const faqs = [
+	{ q: 'Saan ito matatagpuan?', a: place.address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: place.transport },
+	{ q: 'May bayad ba ang pagpasok?', a: place.fee },
+	{ q: 'Saan magandang kumuha ng larawan?', a: place.walk },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: place.tip },
+];
+---
+
+<DetailLayout
+	title={place.name + ': Gabay sa Pagbisita at Mapa'}
+	description={place.intro}
+	hero="/gallery/nearby/wright-park.webp"
+	heroAlt={place.name + ' sa Baguio'}
+	eyebrow="Kalapit na atraksyon"
+	h1={place.name}
+	intro={place.intro}
+	slug="nearby/wright-park"
+	place={{ address: place.address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href={place.source}>{place.manager}</a></dd></div>
+			<div><dt class="font-bold">Address</dt><dd><a href={map}>{place.address}</a></dd></div>
+			<div><dt class="font-bold">Pagpasok</dt><dd>{place.fee}</dd></div>
+			<div><dt class="font-bold">Mga pagsusuri ng bisita</dt><dd><a href={place.ratingSource}>{place.rating}</a></dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta at mga tanawin</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2"><li>{place.transport}</li><li>{place.walk}</li></ol>
+		<p class="mt-3">{place.tip}</p>
+		<p class="mt-3"><a href={map}>Buksan ang mapa at mga pagsusuri sa Google Maps</a></p>
+		<p class="mt-3 text-sm">Larawan ni {place.credit} · <a href={'https://commons.wikimedia.org/wiki/File:' + place.photo}>Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>

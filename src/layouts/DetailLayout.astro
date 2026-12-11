@@ -3,7 +3,7 @@
 // Isang lugar lamang ang pinagmumulan ng TDK, hero, breadcrumb at structured data
 // ng bawat subpahina — upang manatiling magkakaugnay ang mga ito.
 import BaseLayout from './BaseLayout.astro';
-import { SITE, ENTITY, DETAIL_GUIDES, DISCLAIMER } from '../consts';
+import { SITE, ENTITY, DETAIL_GUIDES, DISCLAIMER, GOOGLE_REVIEWS } from '../consts';
 
 export interface DetailFaq {
 	q: string;
@@ -22,6 +22,7 @@ export interface Props {
 	faqs?: readonly DetailFaq[];
 	updated?: string;
 	lastUpdatedLabel?: string;
+	place?: { address: string; map: string };
 }
 
 const {
@@ -36,10 +37,12 @@ const {
 	faqs = [],
 	updated = '2026',
 	lastUpdatedLabel = 'Huling binago',
+	place,
 } = Astro.props;
 
-const parkId = `https://${ENTITY.domainName}/#attraction`;
 const pageUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
+const parkId = `https://${ENTITY.domainName}/#attraction`;
+const attractionId = place ? `${pageUrl}#attraction` : parkId;
 const heroAbs = hero.startsWith('http') ? hero : new URL(hero, SITE.siteUrl).toString();
 
 const graph: Record<string, unknown>[] = [
@@ -51,7 +54,7 @@ const graph: Record<string, unknown>[] = [
 		description,
 		inLanguage: 'fil',
 		isPartOf: { '@id': `https://${ENTITY.domainName}/#website` },
-		about: { '@id': parkId },
+		about: { '@id': attractionId },
 		primaryImageOfPage: { '@type': 'ImageObject', url: heroAbs },
 		breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
 	},
@@ -68,7 +71,15 @@ const graph: Record<string, unknown>[] = [
 			{ '@type': 'ListItem', position: 2, name: h1, item: pageUrl },
 		],
 	},
-	{
+	place ? {
+		'@type': 'TouristAttraction',
+		'@id': attractionId,
+		name: h1,
+		url: pageUrl,
+		image: heroAbs,
+		address: place.address,
+		hasMap: place.map,
+	} : {
 		'@type': 'TouristAttraction',
 		'@id': parkId,
 		name: ENTITY.attractionFullName,
@@ -177,7 +188,22 @@ const others = DETAIL_GUIDES.filter((g) => g.slug !== slug);
 
 		<p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl">{intro}</p>
 
+		{!place && (
+			<section class="card p-5 mt-6 max-w-3xl" aria-label="Burnham Park">
+				<h2 class="text-xl mb-3">Burnham Park sa isang tingin</h2>
+				<dl class="grid gap-3 sm:grid-cols-2">
+					<div><dt class="font-bold">Pangangasiwa</dt><dd><a href="https://baguio.gov.ph/">City Environment and Parks Management Office (CEPMO)</a></dd></div>
+					<div><dt class="font-bold">Lokasyon</dt><dd><a href={ENTITY.mapsShareUrl}>Jose Abad Santos Drive, Baguio</a></dd></div>
+					<div><dt class="font-bold">Pagpasok</dt><dd>Libre ang pagpasok sa parke. <a href="/opening-hours/">Oras at bayad sa mga aktibidad</a>.</dd></div>
+					<div><dt class="font-bold">Mga pagsusuri ng bisita</dt><dd><a href={ENTITY.mapsShareUrl}>{GOOGLE_REVIEWS.rating}/5 ({GOOGLE_REVIEWS.reviewCountFormatted})</a> · Google Maps, {GOOGLE_REVIEWS.syncLabelFil}</dd></div>
+				</dl>
+				<p class="mt-3">Mula sa Session Road, bumaba patungong Harrison Road. Tingnan ang <a href="/how-to-get-there/">gabay sa paglalakad at pagsakay</a>.</p>
+			</section>
+		)}
+
 		<slot />
+
+		{!place && <p class="mt-8"><a href="/nearby/the-mansion/">Kalapit na atraksyon: The Mansion at Presidential Museum</a></p>}
 
 		{
 			faqs.length > 0 && (

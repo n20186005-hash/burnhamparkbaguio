@@ -1,0 +1,61 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+
+const official = 'https://baguiomansionhouse.gov.ph/';
+const booking = 'https://museums.gov.ph/baguio-mansion-tour-form/';
+const address = 'Romulo Drive, Lualhati, Baguio City';
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('The Baguio Mansion House Presidential Museum, Romulo Drive, Baguio City');
+const hours = 'Martes hanggang Linggo, 9:00 n.u. hanggang 6:00 n.g.';
+const faqs = [
+	{ q: 'May bayad ba ang paglilibot sa museo?', a: 'Libre ang paglilibot sa Presidential Museum.' },
+	{ q: 'Maaari bang pumunta nang walang reserbasyon?', a: 'Tumatanggap ng bisitang walang reserbasyon kapag may bakanteng puwesto sa paglilibot. Kailangan ng reserbasyon para sa pribadong paglilibot.' },
+	{ q: 'Bukas ba tuwing Lunes?', a: 'Martes hanggang Linggo ang oras ng pagbubukas na inilalathala ng museo.' },
+	{ q: 'Aling pasukan ang hahanapin?', a: 'Sa Romulo Drive, hanapin ang pasukan para sa mga bisita ng Presidential Museum sa tapat ng Wright Park.' },
+	{ q: 'Saan puwedeng magpatuloy pagkatapos?', a: 'Tumawid sa Wright Park at maglakad sa tabi ng Pool of Pines bago bumalik sa sentro ng Baguio.' },
+];
+---
+
+<DetailLayout
+	title="The Mansion Baguio: Oras, Libreng Paglilibot at Mapa"
+	description="Bisitahin ang Presidential Museum sa The Mansion sa Baguio. Alamin ang oras, libreng paglilibot, reserbasyon at pasukan sa Romulo Drive."
+	hero="/gallery/nearby/the-mansion.webp"
+	heroAlt="Harapan ng The Mansion House sa Baguio"
+	eyebrow="Kalapit na atraksyon"
+	h1="The Mansion at Presidential Museum"
+	intro="Mula Burnham Park, dumiretso sa Romulo Drive para makita ang makasaysayang tirahan ng pangulo at ang mga koleksiyon ng Presidential Museum. Nasa tapat ang Wright Park, kaya madaling isabay ang paglalakad sa tabi ng Pool of Pines."
+	slug="nearby/the-mansion"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2 class="mb-4">Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2">
+			<div><dt class="font-bold">Pangangasiwa at reserbasyon</dt><dd><a href={booking}>Presidential Museum · Malacañang Heritage Mansions</a></dd></div>
+			<div><dt class="font-bold">Address</dt><dd><a href={map}>{address}</a></dd></div>
+			<div><dt class="font-bold">Oras ng museo</dt><dd>{hours}</dd></div>
+			<div><dt class="font-bold">Bayad</dt><dd>Libre ang paglilibot sa museo.</dd></div>
+		</dl>
+	</section>
+
+	<section class="mt-10 max-w-3xl">
+		<h2>Mga makikita sa loob</h2>
+		<p class="mt-3">Dating tirahan sa tag-init ng mga pangulo ng Pilipinas ang Mansion House. Matapos ang pinsala noong Ikalawang Digmaang Pandaigdig, ipinanumbalik ang gusali noong 1947. Binuksan ito bilang Presidential Museum noong Setyembre 2024. Sa mga bulwagan makikita ang mga personal na gamit at memorabilia ng mga pangulo. Habang naglilibot, pansinin kung paano nakaugnay ang mga bagay sa loob sa dating tungkulin ng gusali bilang opisyal na tirahan.</p>
+		<p class="mt-3"><a href={official}>Opisyal na kasaysayan at oras ng Presidential Museum</a></p>
+	</section>
+
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta mula Burnham Park</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>Mula sa Burnham Park, sumakay ng taxi at sabihin sa drayber na sa Presidential Museum sa Romulo Drive ang baba.</li>
+			<li>Sa pasukan para sa mga bisita, magtanong tungkol sa susunod na libreng paglilibot. Para sa pribadong paglilibot, gamitin ang <a href={booking}>opisyal na pormularyo ng reserbasyon</a> bago bumiyahe.</li>
+			<li>Pagkatapos ng paglilibot, tumawid sa Wright Park. Sa pampublikong daanan, kunan ang tarangkahan nang hindi nakaharang sa pasukan o sa kalsada.</li>
+		</ol>
+		<p class="mt-3">Limitado ang paradahan sa paligid. Kung dito iikot ang lakad sa hapon, magpababa sa pasukan at saka sumakay pabalik sa sentro.</p>
+	</section>
+
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon at mga pagsusuri ng Presidential Museum sa Google Maps</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Bap Flores · <a href="https://commons.wikimedia.org/wiki/File:The_Mansion_House_-_Baguio_City.jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>

@@ -1,0 +1,56 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const place = {
+  "name": "Baguio Cathedral",
+  "address": "Father Carlu Street, Baguio City",
+  "manager": "Diocese of Baguio",
+  "source": "https://www.parochia.org/site/cathedral-of-our-lady-of-atonement-baguio",
+  "credit": "Pogidawako1234",
+  "photo": "Baguio_Cathedral_-_Baguio_City.jpg",
+  "rating": "4.7/5 (humigit-kumulang 6,100), Do Try Visit, Disyembre 2026",
+  "ratingSource": "https://dotryvisit.com/baguio/p/baguio-cathedral-and-diocesan-shrine-of-our-lady-1lm8",
+  "intro": "Mula sa Burnham Park, umakyat sa Session Road patungong katedral sa Mount Mary. Kilala ang simbahan sa kulay-rosas na harapan at dalawang tore.",
+  "transport": "Dumaan sa Father Carlu Street kung nais magpababa sa taxi at umiwas sa mahabang hagdan.",
+  "walk": "Tingnan ang iskedyul ng misa bago pumunta. Maglaan ng oras sa harap ng simbahan para makita ang dalawang tore mula sa iisang anggulo.",
+  "fee": "Libre ang pagpasok para sa pagsamba.",
+  "tip": "Panatilihing tahimik ang pagbisita habang may misa at sundin ang mga patakaran sa pagkuha ng larawan sa loob."
+};
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ', ' + place.address);
+const faqs = [
+	{ q: 'Saan ito matatagpuan?', a: place.address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: place.transport },
+	{ q: 'May bayad ba ang pagpasok?', a: place.fee },
+	{ q: 'Saan magandang kumuha ng larawan?', a: place.walk },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: place.tip },
+];
+---
+
+<DetailLayout
+	title={place.name + ': Gabay sa Pagbisita at Mapa'}
+	description={place.intro}
+	hero="/gallery/nearby/baguio-cathedral.webp"
+	heroAlt={place.name + ' sa Baguio'}
+	eyebrow="Kalapit na atraksyon"
+	h1={place.name}
+	intro={place.intro}
+	slug="nearby/baguio-cathedral"
+	place={{ address: place.address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href={place.source}>{place.manager}</a></dd></div>
+			<div><dt class="font-bold">Address</dt><dd><a href={map}>{place.address}</a></dd></div>
+			<div><dt class="font-bold">Pagpasok</dt><dd>{place.fee}</dd></div>
+			<div><dt class="font-bold">Mga pagsusuri ng bisita</dt><dd><a href={place.ratingSource}>{place.rating}</a></dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta at mga tanawin</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2"><li>{place.transport}</li><li>{place.walk}</li></ol>
+		<p class="mt-3">{place.tip}</p>
+		<p class="mt-3"><a href={map}>Buksan ang mapa at mga pagsusuri sa Google Maps</a></p>
+		<p class="mt-3 text-sm">Larawan ni {place.credit} · <a href={'https://commons.wikimedia.org/wiki/File:' + place.photo}>Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
