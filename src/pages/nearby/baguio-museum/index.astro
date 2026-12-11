@@ -1,0 +1,54 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Governor Pack Road, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Baguio Museum" + ', ' + address);
+const hours = "Martes hanggang Linggo, 9:00 n.u.–5:00 n.h. Sarado tuwing Lunes.";
+const fee = "Tingnan ang kasalukuyang presyo ng tiket sa pasukan o tumawag sa (074) 248 1147.";
+const transport = "Mula sa Burnham Park, sundan ang Harrison Road patungo sa Governor Pack Road. Hanapin ang pasukan ng museo sa DOT–PTA Complex.";
+const tip = "Mag-alok ng oras para sa pagbabasa ng mga etiketa at magtanong sa kawani tungkol sa gabay o pagkuha ng larawan sa loob.";
+const faqs = [
+	{ q: 'Saan ang pasukan?', a: address },
+	{ q: 'Kailan ito bukas?', a: hours },
+	{ q: 'Magkano ang pagpasok?', a: fee },
+	{ q: 'Paano pumunta mula sa Burnham Park?', a: transport },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: tip },
+];
+---
+
+<DetailLayout
+	title="Baguio Museum: Oras, Pagpasok at Mapa"
+	description="Makilala ang mga pamayanan ng Cordillera at ang kasaysayan ng Baguio sa museong nasa Governor Pack Road, malapit sa Burnham Park."
+	hero="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Baguio_Museum_%28Gov._Pack_Road%2C_Baguio%2C_Benguet%29%282018-02-25%29.jpg/960px-Baguio_Museum_%28Gov._Pack_Road%2C_Baguio%2C_Benguet%29%282018-02-25%29.jpg"
+	heroAlt="Baguio Museum sa Baguio"
+	eyebrow="Kalapit na atraksyon"
+	h1="Baguio Museum"
+	intro="Makilala ang mga pamayanan ng Cordillera at ang kasaysayan ng Baguio sa museong nasa Governor Pack Road, malapit sa Burnham Park."
+	slug="nearby/baguio-museum"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href="https://www.visitmuseums.ph/listings/baguio-museum-inc">Baguio Museum Inc.</a></dd></div>
+			<div><dt class="font-bold">Pasukan</dt><dd><a href={map}>{address}</a></dd></div>
+			<div><dt class="font-bold">Oras</dt><dd>{hours}</dd></div>
+			<div><dt class="font-bold">Bayad</dt><dd>{fee}</dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mga makikita sa pagbisita</h2>
+		<p class="mt-3">Nagsimula ang museo noong 1977 bilang Baguio Mountain Provinces Museum. Sa mga galeriya, ihambing ang mga kasuotan at kagamitan ayon sa pamayanang nakasaad sa mga etiketa. Maglaan din ng oras sa mga eksibit tungkol sa kasaysayan ng lungsod.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta mula sa Burnham Park</h2>
+		<p class="mt-3">{transport}</p>
+		<p class="mt-3">{tip}</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.3/5 (605 pagsusuri)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/baguio-museum-cxmp">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Patrick Roque · <a href="https://commons.wikimedia.org/wiki/File:Baguio_Museum_(Gov._Pack_Road,_Baguio,_Benguet)(2018-02-25).jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
