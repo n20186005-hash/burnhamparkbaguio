@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Saint Louis University, Bonifacio Street, Baguio City";
+const map = "https://www.google.com/maps/search/?api=1&query=SLU%20Museum%20of%20Igorot%20Cultures%20%26%20Arts%2C%20Saint%20Louis%20University%2C%20Bonifacio%20Street%2C%20Baguio%20City&query_place_id=ChIJ-fdVr2ChkTMR0fOHwGgMeOo";
+const route = "Mula Burnham Park, pumunta sa pasukan ng SLU sa Bonifacio Street at sabihin sa bantay na museo ang sadya.";
+const highlight = "Basahin ang mga etiketa ng kagamitan at kasuotan ayon sa pamayanang pinagmulan. Magpareserba nang maaga kung sampu o higit pa ang grupo.";
+const tip = "Bago kumuha ng larawan sa loob, itanong sa kawani kung aling bahagi ang maaaring kunan.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: tip },
+	{ q: 'Saan makikita ang lokasyon at mga pagsusuri?', a: 'Buksan ang link sa Google Maps sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="SLU Museum of Igorot Cultures & Arts: Gabay sa Pagbisita at Mapa"
+	description="Sa kampus ng Saint Louis University, ipinakikilala ng museo at sentro ang materyal na kultura at mga tradisyong buhay sa Cordillera."
+	hero="https://www.slu.edu.ph/wp-content/uploads/2024/02/DSC_4171-scaled.jpg"
+	heroAlt="Opisyal na larawan mula sa museo ng Saint Louis University"
+	eyebrow="Kalapit na atraksyon"
+	h1="SLU Museum of Igorot Cultures & Arts"
+	intro="Sa kampus ng Saint Louis University, ipinakikilala ng museo at sentro ang materyal na kultura at mga tradisyong buhay sa Cordillera."
+	slug="nearby/slu-museum"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pangangasiwa: <a href="https://www.slu.edu.ph/museum-of-igorot-culture-and-arts/">Saint Louis University</a>.</p>
+		<p class="mt-3"><a href={map}>{address} · Buksan ang lokasyon</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang Google Maps</a>.</p>
+		<p><strong>4.6/5 (30)</strong> · Mga pagsusuri sa Google Maps, <a href="https://dotryvisit.com/baguio/p/slu-museum-of-igorot-cultures-arts-xk6n">pinagmulan ng bilang at iskor</a>, sinangguni noong Disyembre 2026.</p>
+		<p class="mt-3 text-sm">Opisyal na larawan mula sa museo ng Saint Louis University · Larawan: <a href="https://www.slu.edu.ph/museum-of-igorot-culture-and-arts/">Saint Louis University</a>.</p>
+	</section>
+</DetailLayout>
