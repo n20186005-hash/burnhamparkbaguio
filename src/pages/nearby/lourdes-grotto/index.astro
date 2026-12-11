@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Dominican Hill Road, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Our Lady of Lourdes Grotto" + ', ' + address);
+const route = "Mula Burnham Park, magpababa sa paanan ng hagdan ng Lourdes Grotto sa Dominican Hill Road.";
+const highlight = "Umakyat nang dahan-dahan at magpahinga sa gilid ng hagdan para makadaan ang ibang bisita.";
+const tip = "Sa itaas, tahimik na dumaan sa dambana. Kung kukuha ng larawan, tumabi sa daloy ng mga nananalangin.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagkuha ng larawan?', a: tip },
+	{ q: 'Saan mababasa ang mga pagsusuri?', a: 'Buksan ang Google Maps mula sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="Our Lady of Lourdes Grotto: Ruta at Gabay sa Pagbisita"
+	description="Ang dambana sa Mirador Hill ay dinarayo mula pa noong unang bahagi ng ika-20 siglo. Sa itaas ng mahigit 200 baitang, nasa lilim ng grotto ang imahen ng Mahal na Birhen."
+	hero="https://upload.wikimedia.org/wikipedia/commons/b/bb/Lourdes_Grotto_Baguio_City.jpg"
+	heroAlt="Our Lady of Lourdes Grotto sa Baguio"
+	eyebrow="Kalapit na atraksyon"
+	h1="Our Lady of Lourdes Grotto"
+	intro="Ang dambana sa Mirador Hill ay dinarayo mula pa noong unang bahagi ng ika-20 siglo. Sa itaas ng mahigit 200 baitang, nasa lilim ng grotto ang imahen ng Mahal na Birhen."
+	slug="nearby/lourdes-grotto"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pinangangasiwaan ng <a href="https://www.miradorjesuitvilla.com/lourdes-grotto/">Mirador Jesuit Villa</a> ang lugar.</p>
+		<p class="mt-3"><a href={map}>{address} · Hanapin ang pasukan sa Google Maps</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.7/5 (687 pagsusuri)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/our-lady-of-lourdes-grotto-95c4">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Angeles624 · <a href="https://commons.wikimedia.org/wiki/File:Lourdes_Grotto_Baguio_City.jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
