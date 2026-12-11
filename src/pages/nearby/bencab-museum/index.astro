@@ -1,0 +1,56 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+
+const address = 'Km 6 Asin Road, Tadiangan, Tuba, Benguet';
+const map = 'https://www.google.com/maps/search/?api=1&query=BenCab%20Museum%2C%20Tuba&query_place_id=ChIJR78RMcChkTMRyWGEria6N9c';
+const info = 'https://bencabmuseum.org/location-info/';
+const hours = 'Martes hanggang Linggo, 9:00 n.u.–6:00 n.g. Huling pasok sa 5:30 n.h.';
+const faqs = [
+	{ q: 'Bukas ba tuwing Lunes?', a: 'Sarado tuwing Lunes, araw ng Pasko at araw ng Bagong Taon.' },
+	{ q: 'Magkano ang karaniwang tiket?', a: '₱200 ang karaniwang tiket sa museo.' },
+	{ q: 'Saan ang pasukan?', a: 'Sa Km 6 Asin Road sa Tadiangan, Tuba, Benguet.' },
+	{ q: 'Kasama ba sa tiket ang EcoTrail?', a: 'May hiwalay na bayad ang EcoTrail at ang gabay ng grupo.' },
+	{ q: 'Ano ang magandang unahin sa loob?', a: 'Magsimula sa mga galeriya ng sining at maglaan ng oras para sa koleksiyong Cordillera bago lumabas sa tanawan.' },
+];
+---
+
+<DetailLayout
+	title="BenCab Museum: Oras, Bayad at Ruta mula Baguio"
+	description="Gabay sa BenCab Museum sa Tuba, Benguet: sining ng Pilipinas, koleksiyong Cordillera, oras ng pagpasok, tiket at mapa."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/BenCab_Museum%2C_Tuba%2C_Benguet%2C_Feb_2025_%281%29.jpg/960px-BenCab_Museum%2C_Tuba%2C_Benguet%2C_Feb_2025_%281%29.jpg"
+	heroAlt="BenCab Museum sa Tuba, Benguet"
+	eyebrow="Kalapit na atraksyon"
+	h1="BenCab Museum"
+	intro="Mula sa Burnham Park, bumiyahe sa Asin Road patungong Tuba para makita ang mga likha ni Benedicto Cabrera, sining ng iba pang Pilipino at mga bagay na pangkultura mula sa Cordillera."
+	slug="nearby/bencab-museum"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href={info}>BenCab Art Foundation</a></dd></div>
+			<div><dt class="font-bold">Pasukan</dt><dd><a href={map}>{address}</a></dd></div>
+			<div><dt class="font-bold">Oras</dt><dd>{hours} Sarado tuwing Lunes, Pasko at Bagong Taon.</dd></div>
+			<div><dt class="font-bold">Bayad sa museo</dt><dd>₱200 karaniwan, ₱150 para sa senior at PWD na may ID, at ₱120 para sa mag-aaral na may ID mula sa paaralan sa Pilipinas. Libre para sa batang hindi lalampas sa 42 pulgada ang taas.</dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mga galeriya at tanawin sa lambak</h2>
+		<p class="mt-3">Tingnan ang mga pintura at guhit sa koleksiyon ni BenCab. Sa mga galeriya ng Cordillera, pagmasdan ang mga kahoy na inukit at iba pang bagay na nagpapakita ng kasanayan at tradisyon sa kabundukan. Sa tanawan, makikita ang dalisdis at hardin sa ibaba.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta mula Burnham Park</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>Sumakay ng taxi mula sa sentro ng Baguio at magpababa sa pasukan ng museo sa Asin Road sa Tuba.</li>
+			<li>Magsimula sa mga galeriya, saka magpahinga sa tanawan. Magtanong sa resepsyon tungkol sa hagdan at mga daanang angkop sa inyong grupo.</li>
+			<li>Kung lalakad sa EcoTrail, magtanong muna sa resepsyon tungkol sa bayad at gabay. Suriin ang oras ng huling pasok bago umalis ng Baguio.</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang BenCab Museum sa Google Maps</a>.</p>
+		<p><strong>4.5/5 (3,649 pagsusuri)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/bencab-museum-b5mp">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Ralff Nestor Nacor · <a href="https://commons.wikimedia.org/wiki/File:BenCab_Museum,_Tuba,_Benguet,_Feb_2025_(1).jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+	</section>
+</DetailLayout>
