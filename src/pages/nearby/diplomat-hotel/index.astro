@@ -1,0 +1,50 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Dominican Hill Road, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Heritage Hill and Nature Park (Old Diplomat Hotel)" + ', ' + address);
+const route = "Mula sa Burnham Park, magpababa sa pasukan ng Heritage Hill sa Dominican Hill Road. Sundin ang mga karatula sa bakuran para sa mga lugar na bukas sa bisita.";
+const tip = "Kunan ang buong harapan mula sa bukas na bahagi ng bakuran. Manatili sa mga daanang pinahihintulutan at huwag lumampas sa mga harang.";
+const faqs = [
+	{ q: 'Saan ang pasukan?', a: address },
+	{ q: 'Paano pumunta mula sa Burnham Park?', a: route },
+	{ q: 'Ano ang mapapansin sa lugar?', a: "Bago naging hotel, nagsilbi ang gusali bilang Dominican Hill Retreat House. Mula sa labas, mapapansin ang hanay ng mga arko at ang simetriya ng harapan. Ang gusali ay sakop ng programang pangkonserbasyon." },
+	{ q: 'Saan magandang kumuha ng larawan?', a: tip },
+	{ q: 'Saan makikita ang mga pagsusuri?', a: 'Buksan ang nakatalang Google Maps sa seksiyon ng mapa at mga pagsusuri.' },
+];
+---
+<DetailLayout
+	title="Heritage Hill and Nature Park: Bisita, Ruta at Mapa"
+	description="Sa Dominican Hill, tingnan mula sa pinahihintulutang bahagi ng bakuran ang dating retreat house na naging Diplomat Hotel."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Old_Diplomat_Hotel.jpg/500px-Old_Diplomat_Hotel.jpg"
+	heroAlt="Heritage Hill and Nature Park, Benguet"
+	eyebrow="Kalapit na atraksyon"
+	h1="Heritage Hill and Nature Park"
+	intro="Sa Dominican Hill, tingnan mula sa pinahihintulutang bahagi ng bakuran ang dating retreat house na naging Diplomat Hotel."
+	slug="nearby/diplomat-hotel"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href="https://mb.com.ph/2022/04/01/historic-diplomat-hotel-gets-p15m-grant-for-conservation">Pamahalaang Lungsod ng Baguio</a></dd></div>
+			<div><dt class="font-bold">Pasukan</dt><dd><a href={map}>{address}</a></dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mga makikita</h2>
+		<p class="mt-3">Bago naging hotel, nagsilbi ang gusali bilang Dominican Hill Retreat House. Mula sa labas, mapapansin ang hanay ng mga arko at ang simetriya ng harapan. Ang gusali ay sakop ng programang pangkonserbasyon.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta mula sa Burnham Park</h2>
+		<p class="mt-3">{route}</p>
+		<h3 class="mt-5">Pagkuha ng larawan</h3>
+		<p class="mt-3">{tip}</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan sa Google Maps</a>.</p>
+		<p><strong>4.4/5 (3,391)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/heritage-hill-and-nature-park-garden-old-diplomat-vlbx">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Venhar Bantigue · <a href="https://commons.wikimedia.org/wiki/File:Old_Diplomat_Hotel.jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
