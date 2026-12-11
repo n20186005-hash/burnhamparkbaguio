@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "104 Kennon Road, Loakan Proper, Baguio City";
+const map = "https://www.google.com/maps/search/?api=1&query=Lion%E2%80%99s%20Head%2C%20104%20Kennon%20Road%2C%20Loakan%20Proper%2C%20Baguio%20City&query_place_id=ChIJYdZEH8WgkTMR7cqKb3gr82A";
+const route = "Mula sa sentro, sundan ang bukás na ruta patungong Kennon Road at alamin ang kasalukuyang abiso sa pagdaan bago bumiyahe.";
+const highlight = "Kung may pinahihintulutang hintuan, sundin ang mga karatula. Kung walang puwedeng paradahan, tingnan ang monumento habang dumaraan.";
+const tip = "Huwag huminto o kumuha ng larawan mula sa aktibong linya ng trapiko.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: tip },
+	{ q: 'Saan makikita ang lokasyon at mga pagsusuri?', a: 'Buksan ang link sa Google Maps sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="Lion’s Head: Gabay sa Pagbisita at Mapa"
+	description="Ang malaking ulo ng leon sa Kennon Road ay palatandaan ng pagdating sa Baguio mula sa timog. Sinimulan ang proyekto ng Baguio City Host Lions Club."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Kennon_Road_along_Lion's_Head%2C_Baguio_City%2C_Nov_2026_(1).jpg/960px-Kennon_Road_along_Lion's_Head%2C_Baguio_City%2C_Nov_2026_(1).jpg"
+	heroAlt="Kennon Road sa tapat ng Lion’s Head, Nobyembre 2026"
+	eyebrow="Kalapit na atraksyon"
+	h1="Lion’s Head"
+	intro="Ang malaking ulo ng leon sa Kennon Road ay palatandaan ng pagdating sa Baguio mula sa timog. Sinimulan ang proyekto ng Baguio City Host Lions Club."
+	slug="nearby/lions-head"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pangangasiwa: <a href="https://tribune.net.ph/amp/story/2026/04/07/magalong-clarifies-lions-head-photo-ban">Pamahalaang Lungsod ng Baguio para sa lokal na kaayusan sa paligid ng monumento</a>.</p>
+		<p class="mt-3"><a href={map}>{address} · Buksan ang lokasyon</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang Google Maps</a>.</p>
+		<p><strong>4.5/5 (5,834)</strong> · Mga pagsusuri sa Google Maps, <a href="https://dotryvisit.com/baguio/p/lion-s-head-9ra6">pinagmulan ng bilang at iskor</a>, sinangguni noong Disyembre 2026.</p>
+		<p class="mt-3 text-sm">Kennon Road sa tapat ng Lion’s Head, Nobyembre 2026 · Larawan: <a href="https://commons.wikimedia.org/wiki/File:Kennon_Road_along_Lion's_Head%2C_Baguio_City%2C_Nov_2026_(1).jpg">Ralff Nestor Nacor</a>.</p>
+	</section>
+</DetailLayout>
