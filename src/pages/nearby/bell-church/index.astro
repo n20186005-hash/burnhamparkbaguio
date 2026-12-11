@@ -1,0 +1,50 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Bell Church Road, Balili, La Trinidad, Benguet";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Bell Church" + ', ' + address);
+const route = "Magpababa sa Bell Church Road mula sa pangunahing daan papuntang La Trinidad. Sundan ang pasukan ng templo at tingnan ang mga karatula bago umakyat sa mga baitang.";
+const tip = "Kunan ang harapan mula sa gilid ng patyo. Panatilihing tahimik ang pagbisita at magpaalam bago kumuha ng larawan sa mga lugar ng pagsamba.";
+const faqs = [
+	{ q: 'Saan ang pasukan?', a: address },
+	{ q: 'Paano pumunta mula sa Burnham Park?', a: route },
+	{ q: 'Ano ang mapapansin sa lugar?', a: "Sa patyo, pansinin ang nakakurba na mga bubong, mga dekorasyong dragon at ang pag-akyat mula sa pintuan patungo sa mas matataas na bahagi ng templo." },
+	{ q: 'Saan magandang kumuha ng larawan?', a: tip },
+	{ q: 'Saan makikita ang mga pagsusuri?', a: 'Buksan ang nakatalang Google Maps sa seksiyon ng mapa at mga pagsusuri.' },
+];
+---
+<DetailLayout
+	title="Bell Church: Bisita, Ruta at Mapa"
+	description="Mula sa hangganan ng Baguio at La Trinidad, dumaan sa Bell Church Road para sa templo at mga hardin nito."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bell_Church_Benguet.jpg/960px-Bell_Church_Benguet.jpg"
+	heroAlt="Bell Church, Benguet"
+	eyebrow="Kalapit na atraksyon"
+	h1="Bell Church"
+	intro="Mula sa hangganan ng Baguio at La Trinidad, dumaan sa Bell Church Road para sa templo at mga hardin nito."
+	slug="nearby/bell-church"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href="https://infoboard.baguio.gov.ph/tourists-spots/bell-church?t=contact">Bell Church, pamayanang Tsino-Filipino sa La Trinidad</a></dd></div>
+			<div><dt class="font-bold">Pasukan</dt><dd><a href={map}>{address}</a></dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mga makikita</h2>
+		<p class="mt-3">Sa patyo, pansinin ang nakakurba na mga bubong, mga dekorasyong dragon at ang pag-akyat mula sa pintuan patungo sa mas matataas na bahagi ng templo.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta mula sa Burnham Park</h2>
+		<p class="mt-3">{route}</p>
+		<h3 class="mt-5">Pagkuha ng larawan</h3>
+		<p class="mt-3">{tip}</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan sa Google Maps</a>.</p>
+		<p><strong>4.4/5 (2,287)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/bell-church-19dx">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni jepoycamboy · <a href="https://commons.wikimedia.org/wiki/File:Bell_Church_Benguet.jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
