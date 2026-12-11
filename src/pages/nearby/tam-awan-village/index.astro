@@ -24,6 +24,13 @@ const faqs = [
 	place={{ address, map }}
 	{faqs}
 >
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pinangangasiwaan ng <a href="https://www.visitmuseums.ph/listings/tam-awan-village">Chanum Foundation, Inc.</a> ang lugar.</p>
+		<p class="mt-3">Binuo ng Chanum Foundation ang Tam-awan Village bilang lugar na makapagtatanghal ng katutubong arkitektura at sining ng Cordillera. Makikita rito kung paano umaangkop sa dalisdis ang mga bahay na nakataas sa poste.</p>
+		<p class="mt-3"><a href={map}>Hanapin ang pasukan sa Google Maps</a>.</p>
+	</section>
+
 	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
 		<h2>Impormasyon sa pagbisita</h2>
 		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
@@ -46,5 +53,13 @@ const faqs = [
 		<p class="mt-3"><a href={map}>Buksan sa Google Maps</a>.</p>
 		<p><strong>4.3/5 (2,735)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/tam-awan-village-1hkn">Do Try Visit</a>.</p>
 		<p class="mt-3 text-sm">Larawan ni Charrie Anne Nacor · <a href="https://commons.wikimedia.org/wiki/File:Tam-awan_Village-1.webp">Wikimedia Commons</a></p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>Magsimula sa tanggapan sa Long Long Road at sundan ang markadong daan paakyat.</li>
+			<li>Sa harap ng mga bahay na Ifugao, ihambing ang mga poste, hagdan at hugis ng bubong.</li>
+			<li>Tumuloy sa bukas na galeriya at bumalik sa pasukan sa markadong landas, lalo na kung basa ang lupa.</li>
+		</ol>
 	</section>
 </DetailLayout>
