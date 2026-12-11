@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Assumption Road, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Ili-Likha Artists Village" + ', ' + address);
+const route = "Mula Burnham Park, umakyat sa Session Road at lumiko sa Assumption Road. Hanapin ang pasukan ng Ili-Likha.";
+const highlight = "Maglakad sa mga antas at pansinin kung paano sumasama sa mga hagdan at dingding ang mga eskultura at piraso ng kahoy.";
+const tip = "Para sa larawan, pumili ng detalyeng gawa sa kahoy at tumabi sa makitid na hagdan upang makaraan ang iba.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagkuha ng larawan?', a: tip },
+	{ q: 'Saan mababasa ang mga pagsusuri?', a: 'Buksan ang Google Maps mula sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="Ili-Likha Artists Village: Ruta at Gabay sa Pagbisita"
+	description="Sa Assumption Road, pinagtagpo ni Kidlat Tahimik ang mga puwesto ng pagkain at likhang-sining sa isang gusaling gumagamit ng kahoy at muling ginamit na materyales."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Art_masterpieces_in_Ililikha.jpg/500px-Art_masterpieces_in_Ililikha.jpg"
+	heroAlt="Ili-Likha Artists Village"
+	eyebrow="Kalapit na atraksyon"
+	h1="Ili-Likha Artists Village"
+	intro="Sa Assumption Road, pinagtagpo ni Kidlat Tahimik ang mga puwesto ng pagkain at likhang-sining sa isang gusaling gumagamit ng kahoy at muling ginamit na materyales."
+	slug="nearby/ili-likha-artists-village"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pangangasiwa sa lugar: <a href="https://www.filipinoart.ph/newsroom/directory/details/ili-likha-artists-wateringhole/">Ili-Likha Artists’ Wateringhole, na itinatag ni Kidlat Tahimik</a>.</p>
+		<p class="mt-3"><a href={map}>{address} · Hanapin ang pasukan sa Google Maps</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.6/5 (1,123) na pagsusuri</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/ili-likha-artists-village-3jiy">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Lady01v · <a href="https://commons.wikimedia.org/wiki/File:Art_masterpieces_in_Ililikha.jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
