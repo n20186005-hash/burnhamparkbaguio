@@ -1,0 +1,50 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Long Long Road, Pinsao Proper, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Tam-awan Village" + ', ' + address);
+const route = "Mula sa Burnham Park, sumakay ng taxi patungong Tam-awan Village sa Long Long Road. Magsimula sa tanggapan sa pasukan bago sundan ang paakyat na landas.";
+const tip = "Kunan ang isang bahay mula sa gilid ng landas para makita ang mga poste at bubong sa iisang larawan. Mag-ingat sa mga baitang lalo na pagkatapos ng ulan.";
+const faqs = [
+	{ q: 'Saan ang pasukan?', a: address },
+	{ q: 'Paano pumunta mula sa Burnham Park?', a: route },
+	{ q: 'Ano ang mapapansin sa lugar?', a: "Binuo ng Chanum Foundation ang nayon bilang lugar para makita ang mga bahay at sining ng Cordillera. Pansinin ang taas ng mga sahig, ang mga poste at ang hugis ng bubong ng mga bahay na Ifugao." },
+	{ q: 'Saan magandang kumuha ng larawan?', a: tip },
+	{ q: 'Saan makikita ang mga pagsusuri?', a: 'Buksan ang nakatalang Google Maps sa seksiyon ng mapa at mga pagsusuri.' },
+];
+---
+<DetailLayout
+	title="Tam-awan Village: Bisita, Ruta at Mapa"
+	description="Sa Pinsao Proper, magkakasama sa isang burol ang mga katutubong bahay at mga galeriya ng sining ng Cordillera."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Tam-awan_Village-1.webp/500px-Tam-awan_Village-1.webp"
+	heroAlt="Tam-awan Village, Benguet"
+	eyebrow="Kalapit na atraksyon"
+	h1="Tam-awan Village"
+	intro="Sa Pinsao Proper, magkakasama sa isang burol ang mga katutubong bahay at mga galeriya ng sining ng Cordillera."
+	slug="nearby/tam-awan-village"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href="https://www.visitmuseums.ph/listings/tam-awan-village">Chanum Foundation, Inc.</a></dd></div>
+			<div><dt class="font-bold">Pasukan</dt><dd><a href={map}>{address}</a></dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mga makikita</h2>
+		<p class="mt-3">Binuo ng Chanum Foundation ang nayon bilang lugar para makita ang mga bahay at sining ng Cordillera. Pansinin ang taas ng mga sahig, ang mga poste at ang hugis ng bubong ng mga bahay na Ifugao.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta mula sa Burnham Park</h2>
+		<p class="mt-3">{route}</p>
+		<h3 class="mt-5">Pagkuha ng larawan</h3>
+		<p class="mt-3">{tip}</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan sa Google Maps</a>.</p>
+		<p><strong>4.3/5 (2,735)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/tam-awan-village-1hkn">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Charrie Anne Nacor · <a href="https://commons.wikimedia.org/wiki/File:Tam-awan_Village-1.webp">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
