@@ -29,13 +29,12 @@ const resolveAbsolute = (src: string) =>
 const ogImageURL = resolveAbsolute(
 	ogImage ?? (SITE as any).ogImageDefault ?? '/og-default.svg'
 );
-const pageOgImageAlt = ogImageAlt ?? 'Burnham Park Baguio official visitor guide scenic overview';
+const pageOgImageAlt = ogImageAlt ?? 'Tanawin ng Burnham Park sa Baguio';
 
 const defaultHreflang =
 	hreflang ??
 	([
 		{ locale: 'fil', url: canonicalURL },
-		{ locale: 'en', url: canonicalURL },
 		{ locale: 'x-default', url: canonicalURL },
 	] as const);
 

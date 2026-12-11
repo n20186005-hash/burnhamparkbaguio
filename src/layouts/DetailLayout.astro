@@ -3,6 +3,7 @@
 // Isang lugar lamang ang pinagmumulan ng TDK, hero, breadcrumb at structured data
 // ng bawat subpahina — upang manatiling magkakaugnay ang mga ito.
 import BaseLayout from './BaseLayout.astro';
+import { nearbyVisit } from '../data/nearby-visit';
 import { SITE, ENTITY, DETAIL_GUIDES, DISCLAIMER, GOOGLE_REVIEWS } from '../consts';
 
 export interface DetailFaq {
@@ -23,6 +24,7 @@ export interface Props {
 	updated?: string;
 	lastUpdatedLabel?: string;
 	place?: { address: string; map: string };
+	rating?: string;
 }
 
 const {
@@ -38,9 +40,12 @@ const {
 	updated = '2026',
 	lastUpdatedLabel = 'Huling binago',
 	place,
+	rating,
 } = Astro.props;
 
 const pageUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
+const visit = place ? nearbyVisit[slug.replace('nearby/', '')] : undefined;
+const pageFaqs = visit ? [...faqs, visit.faq] : faqs;
 const parkId = `https://${ENTITY.domainName}/#attraction`;
 const attractionId = place ? `${pageUrl}#attraction` : parkId;
 const heroAbs = hero.startsWith('http') ? hero : new URL(hero, SITE.siteUrl).toString();
@@ -129,11 +134,11 @@ const graph: Record<string, unknown>[] = [
 	},
 ];
 
-if (faqs.length > 0) {
+if (pageFaqs.length > 0) {
 	graph.push({
 		'@type': 'FAQPage',
 		'@id': `${pageUrl}#faq`,
-		mainEntity: faqs.map((f) => ({
+		mainEntity: pageFaqs.map((f) => ({
 			'@type': 'Question',
 			name: f.q,
 			acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -175,10 +180,20 @@ const others = DETAIL_GUIDES.filter((g) => g.slug !== slug);
 				</div>
 			</div>
 		</div>
+		{place && visit && (
+			<div class="container-page py-4 text-white">
+				<p class="text-sm">{intro}</p>
+				<ul class="flex flex-wrap gap-x-6 gap-y-2 mt-2 text-sm" aria-label="Buod ng pagbisita">
+					{rating && <li>{rating}</li>}
+					<li>{visit.hours}</li>
+					<li><a class="text-white underline" href={place.map}>Buksan ang mapa ng pasukan</a></li>
+				</ul>
+			</div>
+		)}
 	</section>
 
 	<div class="container-page">
-		<nav aria-label="Breadcrumb" class="py-4 text-sm">
+		<nav aria-label="Kinalalagyan ng pahina" class="py-4 text-sm">
 			<ol class="flex flex-wrap items-center gap-2 text-slate-500">
 				<li><a href="/" class="text-pine-800 font-semibold no-underline hover:underline">Burnham Park</a></li>
 				<li aria-hidden="true">/</li>
@@ -203,17 +218,31 @@ const others = DETAIL_GUIDES.filter((g) => g.slug !== slug);
 
 		<slot />
 
+		{place && visit && (
+			<section class="mt-10 max-w-3xl" aria-labelledby="praktikal-na-gabay">
+				<h2 id="praktikal-na-gabay">Praktikal na gabay sa pagbisita</h2>
+				<dl class="card grid gap-4 p-5 sm:grid-cols-2 sm:p-6 mt-4">
+					<div><dt class="font-bold">Oras ng pagbisita</dt><dd>{visit.hours}</dd></div>
+					<div><dt class="font-bold">Tiket at bayad</dt><dd>{visit.admission}</dd></div>
+					<div><dt class="font-bold">Sakayan at daan</dt><dd>{visit.transport}</dd></div>
+					<div><dt class="font-bold">Pagkuha ng larawan</dt><dd>{visit.photo}</dd></div>
+					<div><dt class="font-bold">Saan mag-base</dt><dd>{visit.stay}</dd></div>
+					<div><dt class="font-bold">Address at direksiyon</dt><dd><a href={place.map}>{place.address}</a></dd></div>
+				</dl>
+			</section>
+		)}
+
 		{!place && <p class="mt-8"><a href="/nearby/the-mansion/">Kalapit na atraksyon: The Mansion at Presidential Museum</a></p>}
 
 		{
-			faqs.length > 0 && (
+			pageFaqs.length > 0 && (
 				<section class="mt-14 sm:mt-16" id="mga-tanong">
 					<div class="max-w-3xl mb-6 sm:mb-8">
 						<span class="eyebrow">❓ Mga Madalas Itanong</span>
 						<h2 class="text-balance">Mga tanong tungkol sa pahinang ito</h2>
 					</div>
 					<div class="bg-white rounded-3xl shadow-soft border border-slate-200 overflow-hidden divide-y divide-slate-200">
-						{faqs.map((faq, i) => (
+						{pageFaqs.map((faq, i) => (
 							<details class="accordion-item group">
 								<summary class="accordion-trigger">
 									<span class="mr-2 text-pine-700 font-bold">{String(i + 1).padStart(2, '0')}.</span>
