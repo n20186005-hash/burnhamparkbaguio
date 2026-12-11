@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Barangay Betag, La Trinidad, Benguet";
+const map = "https://maps.app.goo.gl/Kof8tjQ4s5DdZfnL7";
+const route = "Mula Burnham Park, sumakay patungong Strawberry Farm sa Barangay Betag, La Trinidad. Gamitin ang mapa ng pangunahing lugar ng bisita.";
+const highlight = "Magtanong sa tagapangasiwa ng bukás na plot tungkol sa halaga kada timbang bago mamitas. Sundin ang pasilyong ituturo ng nagtatanim.";
+const tip = "Mula sa gilid ng plot, kunan ang magkahanay na tanim at iwasang tapakan ang mga tudling.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: tip },
+	{ q: 'Saan makikita ang lokasyon at mga pagsusuri?', a: 'Buksan ang link sa Google Maps sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="La Trinidad Strawberry Farm: Gabay sa Pagbisita at Mapa"
+	description="Sa Betag, makikita ang mahahabang hanay ng presa sa lambak. Ang karanasan sa pamimitas ay nakadepende sa ani at sa mga plot na bukas sa araw ng pagbisita."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Strawberryfarm_La_Trinidad.jpg/960px-Strawberryfarm_La_Trinidad.jpg"
+	heroAlt="Mga taniman sa Strawberry Farm, La Trinidad"
+	eyebrow="Kalapit na atraksyon"
+	h1="La Trinidad Strawberry Farm"
+	intro="Sa Betag, makikita ang mahahabang hanay ng presa sa lambak. Ang karanasan sa pamimitas ay nakadepende sa ani at sa mga plot na bukas sa araw ng pagbisita."
+	slug="nearby/la-trinidad-strawberry-farm"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pangangasiwa: <a href="https://www.latrinidadbenguet.com/post/329bc3a9">Benguet State University</a>.</p>
+		<p class="mt-3"><a href={map}>{address} · Buksan ang lokasyon</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang Google Maps</a>.</p>
+		<p><strong>4.3/5 (4,105)</strong> · Mga pagsusuri sa Google Maps, <a href="https://picklatrinidad.com/">pinagmulan ng bilang at iskor</a>, sinangguni noong Disyembre 2026.</p>
+		<p class="mt-3 text-sm">Mga taniman sa Strawberry Farm, La Trinidad · Larawan: <a href="https://commons.wikimedia.org/wiki/File:Strawberryfarm_La_Trinidad.jpg">LMphotos</a>.</p>
+	</section>
+</DetailLayout>
