@@ -1,0 +1,54 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "37 Leonard Wood Road, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Baguio Botanical Garden" + ', ' + address);
+const hours = "Araw-araw, 6:00 n.u.–6:00 n.g., ayon sa tala ng bisita.";
+const fee = "₱110 para sa adultong bisita na hindi residente at ₱55 para sa residenteng adulto na may ID, ayon sa gabay ng hardin mula Hulyo 2026.";
+const transport = "Mula sa Burnham Park, sumakay ng taxi at magpababa sa pintuan ng Baguio Botanical Garden sa Leonard Wood Road.";
+const tip = "Pumunta sa umaga para sa mas tahimik na paglalakad. Kapag umulan, dahan-dahan sa mga basang baitang at piliin ang mas patag na mga daanan.";
+const faqs = [
+	{ q: 'Saan ang pasukan?', a: address },
+	{ q: 'Kailan ito bukas?', a: hours },
+	{ q: 'Magkano ang pagpasok?', a: fee },
+	{ q: 'Paano pumunta mula sa Burnham Park?', a: transport },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: tip },
+];
+---
+
+<DetailLayout
+	title="Baguio Botanical Garden: Oras, Pagpasok at Mapa"
+	description="Maglakad sa mga hardin at daanang may lilim sa Leonard Wood Road. Mainam itong unang hinto bago tumuloy sa Wright Park at The Mansion."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Baguio_Botanical_Garden%2C_March_2023.jpg/960px-Baguio_Botanical_Garden%2C_March_2023.jpg"
+	heroAlt="Baguio Botanical Garden sa Baguio"
+	eyebrow="Kalapit na atraksyon"
+	h1="Baguio Botanical Garden"
+	intro="Maglakad sa mga hardin at daanang may lilim sa Leonard Wood Road. Mainam itong unang hinto bago tumuloy sa Wright Park at The Mansion."
+	slug="nearby/baguio-botanical-garden"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href="https://visita.baguio.gov.ph/">Pamahalaang Lungsod ng Baguio</a></dd></div>
+			<div><dt class="font-bold">Pasukan</dt><dd><a href={map}>{address}</a></dd></div>
+			<div><dt class="font-bold">Oras</dt><dd>{hours}</dd></div>
+			<div><dt class="font-bold">Bayad</dt><dd>{fee} <a href="https://baguiobotanicalgarden.com/en/">Gabay sa mga bayarin</a>.</dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mga makikita sa pagbisita</h2>
+		<p class="mt-3">Mula sa pasukan, sundan ang mga karatula patungo sa mga harding may iba’t ibang tema at sa mga eskultura. Maglaan ng oras sa mga bahaging may mga halaman ng Cordillera. Para sa maikling lakad, pumili ng ilang hardin sa paligid ng pangunahing daanan bago bumalik sa pasukan.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta mula sa Burnham Park</h2>
+		<p class="mt-3">{transport}</p>
+		<p class="mt-3">{tip}</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.5/5 (8,511 pagsusuri)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/baguio-botanical-garden-949o">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Ralff Nestor Nacor · <a href="https://commons.wikimedia.org/wiki/File:Baguio_Botanical_Garden,_March_2023.jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
