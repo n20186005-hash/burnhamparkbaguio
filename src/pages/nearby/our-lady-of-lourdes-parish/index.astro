@@ -1,0 +1,47 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "1 Kisad Road, Baguio City";
+const map = "https://www.google.com/maps/search/?api=1&query=Our%20Lady%20of%20Lourdes%20Parish%2C%201%20Kisad%20Road%2C%20Baguio%20City&query_place_id=ChIJO2gbPWmhkTMRrM9AEcURgOE";
+const route = "Mula sa kanlurang bahagi ng Burnham Park, sundan ang Kisad Road patungo sa numero 1 at hanapin ang pasukan ng parokya.";
+const highlight = "Tingnan ang harapan mula sa labas. Kung bukás para sa bisita, tahimik na pumuwesto sa likod ng mga upuan.";
+const tip = "Kung may misa o seremonya, ipagpaliban ang pagkuha ng larawan at huwag harangan ang pasukan.";
+const faqs = [
+	{ q: 'Saan matatagpuan ang lugar?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang magandang unahin?', a: highlight },
+	{ q: 'Ano ang dapat tandaan sa pagbisita?', a: tip },
+	{ q: 'Saan makikita ang lokasyon at mga pagsusuri?', a: 'Buksan ang link sa Google Maps sa seksiyon ng mapa sa ibaba.' },
+];
+---
+<DetailLayout
+	title="Our Lady of Lourdes Parish: Gabay sa Pagbisita at Mapa"
+	description="Ang parokya sa Kisad Road ay itinatag noong 2003 at nagsisilbi sa pamayanan malapit sa Burnham Park. Nasa ibang lokasyon ang dambana sa Mirador Hill."
+	hero="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgyElgqqfkAZmwOZ_KiYvKBIT8vIgFnMmEmEPMRpF59LXtJOeQz-keFdAu4jnBoyFjmFIOFzk1ZV4vm2NTb-N8caOcP2ddNXAz_0RWJ7EFRU0BeM1vbgf4tYFKzS2FZBP-hWC5x2HeL9sWyYUHtTiQLyo-5ADl-CcL0HRNoSDyvgiKm8wHw4i0U1ZHVyz5l/w320-h240-rw/Our%20Lady%20of%20Lourdes%20Parish%20-%20Baguio%20City,%20Benguet.jpg"
+	heroAlt="Harapan ng Our Lady of Lourdes Parish sa Kisad Road"
+	eyebrow="Kalapit na atraksyon"
+	h1="Our Lady of Lourdes Parish"
+	intro="Ang parokya sa Kisad Road ay itinatag noong 2003 at nagsisilbi sa pamayanan malapit sa Burnham Park. Nasa ibang lokasyon ang dambana sa Mirador Hill."
+	slug="nearby/our-lady-of-lourdes-parish"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Pangangasiwa: <a href="https://www.parishph.com/2022/07/our-lady-of-lourdes-parish-baguio-city.html">Our Lady of Lourdes Parish, Diocese of Baguio</a>.</p>
+		<p class="mt-3"><a href={map}>{address} · Buksan ang lokasyon</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>{highlight}</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang Google Maps</a>.</p>
+		<p><strong>4.7/5 (202)</strong> · Mga pagsusuri sa Google Maps, <a href="https://dotryvisit.com/baguio/p/church-of-our-lady-of-lourdes-353z">pinagmulan ng bilang at iskor</a>, sinangguni noong Disyembre 2026.</p>
+		<p class="mt-3 text-sm">Harapan ng Our Lady of Lourdes Parish sa Kisad Road · Larawan: <a href="https://www.parishph.com/2022/07/our-lady-of-lourdes-parish-baguio-city.html">Fr. Dennis Gui, OMI, sa ParishPH</a>.</p>
+	</section>
+</DetailLayout>
