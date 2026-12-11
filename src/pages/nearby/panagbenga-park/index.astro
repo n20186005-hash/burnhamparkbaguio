@@ -1,0 +1,46 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = 'Loakan Road at South Drive, Baguio City';
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Panagbenga Park, Baguio City, ' + address);
+const route = 'Mula Burnham Park, magpababa sa Panagbenga Park sa tagpuan ng Loakan Road at South Drive.';
+const tip = 'Huminto sa gilid ng daanan para kumuha ng larawan ng mga bulaklak nang hindi natatapakan ang taniman.';
+const faqs = [
+	{ q: 'Saan ang pasukan?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang makikita rito?', a: 'Mga taniman, puno at eskultura sa isang maliit na pampublikong hardin.' },
+	{ q: 'Saan magandang kumuha ng larawan?', a: tip },
+	{ q: 'Paano ito maisasabay sa ibang lakad?', a: 'Gawing maikling hinto ang hardin bago magpatuloy sa South Drive o sa iba pang pasyalan sa lungsod.' },
+];
+---
+<DetailLayout
+	title="Panagbenga Park: Hardin, Ruta at Mapa"
+	description="Gabay sa maikling lakad sa Panagbenga Park sa Baguio, sa kanto ng Loakan Road at South Drive."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Panagbenga_Park.JPG/960px-Panagbenga_Park.JPG"
+	heroAlt="Panagbenga Park sa Baguio City"
+	eyebrow="Kalapit na atraksyon"
+	h1="Panagbenga Park"
+	intro="Huminto sa maliit na hardin sa tagpuan ng Loakan Road at South Drive. Magandang pahingahan ang mga punong nagbibigay-lilim at mga tanim na bulaklak bago tumuloy sa susunod na pasyalan."
+	slug="nearby/panagbenga-park"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl" aria-labelledby="tungkol-sa-lugar">
+		<h2 id="tungkol-sa-lugar">Tungkol sa lugar at pangangasiwa</h2>
+		<p class="mt-3">Ang <a href="https://baguiobotanicalgarden.com/en/nearby/panagbenga-park/">City Environment and Parks Management Office (CEPMO)</a> ang nangangasiwa sa parke. Ang pangalang Panagbenga ay ginagamit din sa taunang pista ng bulaklak sa Baguio.</p>
+		<p class="mt-3"><a href={map}>{address} · Hanapin ang pasukan sa Google Maps</a>.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Sunod-sunod na pagbisita</h2>
+		<ol class="list-decimal pl-6 mt-3 space-y-2">
+			<li>{route}</li>
+			<li>Sa loob, sundan ang daanan sa pagitan ng mga taniman at pansinin ang mga eskultura at halamang nasa lilim.</li>
+			<li>{tip}</li>
+		</ol>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.3/5 (173 pagsusuri)</strong> · Datos mula sa Google na ipinapakita ng <a href="https://wanderlog.com/place/details/144462/panagbenga-park">Wanderlog</a>, sinangguni noong Disyembre 2026.</p>
+		<p class="mt-3 text-sm">Larawan ni Elmer B. Domingo · <a href="https://commons.wikimedia.org/wiki/File:Panagbenga_Park.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+	</section>
+</DetailLayout>
