@@ -1,0 +1,51 @@
+---
+import DetailLayout from '../../../layouts/DetailLayout.astro';
+const address = "Magsaysay Avenue, Baguio City";
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Baguio City Public Market" + ', ' + address);
+const route = "Mula sa hilagang bahagi ng Burnham Park, dumaan sa Harrison Road patungong Magsaysay Avenue. Pumasok sa palengke mula sa Magsaysay Avenue at tandaan ang dinaanang pintuan bago lumipat ng pasilyo.";
+const tip = "Kung kukuha ng larawan, magpaalam muna sa nagtitinda at tumabi sa pasilyo para makadaan ang mga mamimili at tagapagdala ng paninda.";
+const faqs = [
+	{ q: 'Saan ang pasukan?', a: address },
+	{ q: 'Paano pumunta mula Burnham Park?', a: route },
+	{ q: 'Ano ang unang dapat tingnan?', a: "Unahin ang mga puwesto ng gulay, saka ihambing ang kape at mga pasalubong sa magkakahiwalay na hanay. Magtanong kung saan galing ang ani at kung magkano kada kilo bago magpabalot." },
+	{ q: 'Ano ang dapat tandaan sa pagkuha ng larawan?', a: tip },
+	{ q: 'Saan makikita ang mga pagsusuri ng bisita?', a: 'Gamitin ang link sa Google Maps sa seksiyon ng mapa at mga pagsusuri.' },
+];
+---
+
+<DetailLayout
+	title="Baguio City Public Market: Ruta at Mapa mula Burnham Park"
+	description="Mula sa Burnham Park, lakarin ang palengke para mamili ng gulay mula Benguet, kape at mga pasalubong."
+	hero="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Baguio_City_Public_Market%2C_Feb_2025.jpg/960px-Baguio_City_Public_Market%2C_Feb_2025.jpg"
+	heroAlt="Baguio City Public Market sa Baguio"
+	eyebrow="Kalapit na atraksyon"
+	h1="Baguio City Public Market"
+	intro="Mula sa Burnham Park, lakarin ang palengke para mamili ng gulay mula Benguet, kape at mga pasalubong."
+	slug="nearby/baguio-public-market"
+	place={{ address, map }}
+	{faqs}
+>
+	<section class="card p-5 sm:p-6 mt-6 max-w-3xl">
+		<h2>Impormasyon sa pagbisita</h2>
+		<dl class="grid gap-4 sm:grid-cols-2 mt-4">
+			<div><dt class="font-bold">Pangangasiwa</dt><dd><a href="https://baguio.tracking-progress.org/wp-content/uploads/sites/89/2022/05/Baguio-City-Code-of-Ordinances.pdf#page=92">Pamahalaang Lungsod ng Baguio</a></dd></div>
+			<div><dt class="font-bold">Pasukan</dt><dd><a href={map}>{address}</a></dd></div>
+		</dl>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mga makikita sa pagbisita</h2>
+		<p class="mt-3">Unahin ang mga puwesto ng gulay, saka ihambing ang kape at mga pasalubong sa magkakahiwalay na hanay. Magtanong kung saan galing ang ani at kung magkano kada kilo bago magpabalot.</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Ruta mula sa Burnham Park</h2>
+		<p class="mt-3">{route}</p>
+		<h3 class="mt-5">Pagkuha ng larawan</h3>
+		<p class="mt-3">{tip}</p>
+	</section>
+	<section class="mt-10 max-w-3xl">
+		<h2>Mapa at mga pagsusuri ng bisita</h2>
+		<p class="mt-3"><a href={map}>Buksan ang lokasyon sa Google Maps</a>.</p>
+		<p><strong>4.3/5 (11,868 pagsusuri)</strong> · Google Maps, Disyembre 2026, ayon sa <a href="https://dotryvisit.com/baguio/p/baguio-city-market-5v3v">Do Try Visit</a>.</p>
+		<p class="mt-3 text-sm">Larawan ni Ralff Nestor Nacor · <a href="https://commons.wikimedia.org/wiki/File:Baguio_City_Public_Market%2C_Feb_2025.jpg">Wikimedia Commons</a></p>
+	</section>
+</DetailLayout>
