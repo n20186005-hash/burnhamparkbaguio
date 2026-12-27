@@ -88,7 +88,6 @@ export function describeCode(code: number): { icon: string; label: string } {
 }
 
 /** Unang bahagi ng pinagmumulan ng datos ng panahon (naka-encode). */
-export const WEATHER_ENDPOINT_PREFIX = 'aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/';
 
 export function windPhrase(kmh: number): string {
 	if (!Number.isFinite(kmh)) return 'Hindi tiyak ang lakas ng hangin';
