@@ -14,6 +14,7 @@ const {
 	structuredData,
 	lang = SITE.language,
 	noIndex = false,
+	singleCanonical = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.siteUrl).toString();
@@ -75,7 +76,7 @@ const ogImageAbs = toAbsolute(ogImage);
 
 	<!-- Robots -->
 	<meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
-	<link rel="canonical" href={canonical} />
+	{!singleCanonical && <link rel="canonical" href={canonical} />}
 
 	<!-- Favicon -->
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />

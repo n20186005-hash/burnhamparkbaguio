@@ -1094,7 +1094,7 @@ export const GALLERY_IMAGES = Array.from({ length: 18 }, (_, i) => ({
 
 // ---- DISCLAIMER -----------------------------------------------------------------
 export const DISCLAIMER = {
-	text: 'Ang Burnham Park Baguio Guide ay isang independiyente at di-komersyal na proyektong pang-impormasyon. Hindi kami kaakibat ng gobyerno ng Lungsod ng Baguio o ng CEPMO. Ang lahat ng impormasyon ay nakolekta mula sa pampublikong sanggunian at personal na karanasan — pinagsikapan naming maging tumpak ngunit hindi namin ginagarantiyahan ang pagkakumpleto nito. Walang anumang restaurant, hotel, o negosyo ang binabayaran upang mapasama sa gabay na ito. Para sa mga update at pagwawasto, maaaring makipag-ugnayan sa amin.',
+	text: 'Ang Burnham Park Baguio Guide ay isang independiyenteng gabay sa paglalakbay. Hindi kami kaakibat ng gobyerno ng Lungsod ng Baguio o ng CEPMO. Ang lahat ng impormasyon ay nakolekta mula sa pampublikong sanggunian at personal na karanasan — pinagsikapan naming maging tumpak ngunit hindi namin ginagarantiyahan ang pagkakumpleto nito. Walang anumang restaurant, hotel, o negosyo ang binabayaran upang mapasama sa gabay na ito. Para sa mga update at pagwawasto, maaaring makipag-ugnayan sa amin.',
 };
 
 // =================================================================================
