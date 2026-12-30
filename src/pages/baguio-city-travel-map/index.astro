@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import { routes, sources } from '../../data/baguio-city-routes';
+
+const title = 'Mapa ng Baguio City: 5 Ruta mula Burnham Park';
+const h1 = 'Mapa ng Baguio City at limang ruta mula Burnham Park';
+const description = 'Pumili ng ruta sa mapa ng Baguio City para sa kultura, hardin, tanawin, pamilya o La Trinidad. Alamin ang sakayan at tantiyang oras.';
+const url = new URL(Astro.url.pathname, SITE.siteUrl).toString();
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	'@id': `${url}#webpage`,
+	url,
+	name: h1,
+	description,
+	inLanguage: 'fil',
+	about: { '@type': 'City', name: 'Baguio City' },
+};
+
+const hotelUrl = 'https://hk.trip.com/hotels/detail/?cityId=4510&hotelId=699864&Allianceid=7974128&SID=339471770&trip_sub1=&trip_sub3=D22933255';
+
+const faqs = [
+	{
+		question: 'Aling ruta ang kasya kung dalawang oras lang ang bakante?',
+		answer: 'Piliin ang ruta sa sentro. Mula Burnham, maglaan ng oras sa Public Market at pumili sa Ili-Likha o Cathedral. Kung galing o pabalik ka sa terminal, ireserba muna ang oras sa pagkuha ng bagahe at pagpunta sa sakayan.',
+	},
+	{
+		question: 'Puwede bang puntahan ang Mines View at Wright Park nang walang sasakyan?',
+		answer: 'Oo. Mula sa sentro, magtanong sa Kayang Street kung saan sumasakay ng jeepney na Mines View. Mag-taxi mula roon papuntang Romulo Drive kung nais paikliin ang biyahe. Magkatapat ang bahaging nasa itaas ng Wright Park at The Mansion. Sa Romulo Drive ka magpababa kung nais iwasan ang hagdan mula sa sakayan ng kabayo.',
+	},
+	{
+		question: 'Ano ang puwedeng gawin kung umulan at may kasamang bata?',
+		answer: 'Lumipat sa Baguio Museum kung bukas, tapos magmeryenda sa SM City Baguio. Kung malakas ang ulan, ipagpaliban ang pamamangka at mga lakad sa hagdan o putikan. Mag-taxi sa paakyat na bahagi mula Burnham kung may stroller.',
+	},
+	{
+		question: 'Puwede bang pagsabayin ang La Trinidad at Camp John Hay sa kalahating araw?',
+		answer: 'Pumili ng isa. Nasa hilaga ng Baguio ang La Trinidad at nasa timog-silangan ang Camp John Hay. Ilaan ang isang umaga sa Balili at sa bukid, kasama ang balik sa Baguio. Kung may susunding oras ng bus, laktawan ang pamimitas kapag mahaba ang pila o mabagal ang daloy sa pangunahing kalsada.',
+	},
+];
+---
+
+<BaseLayout title={title} description={description} structuredData={structuredData}>
+	<div class="container-page city-guide">
+		<header class="guide-intro">
+			<nav aria-label="Kinalalagyan ng pahina">
+				<a href="/">Burnham Park</a><span aria-hidden="true"> / </span><span aria-current="page">Mapa ng Baguio City</span>
+			</nav>
+			<h1>{h1}</h1>
+			<p>Kung sa Burnham Park ka magsisimula, pumili ng isang ruta bawat kalahating araw. Lakarin ang sentro para sa kultura, sumakay papunta sa mga hardin o sa silangang gulod, pumili ng maiikling hintuan kung may kasamang bata, o maglaan ng umaga sa La Trinidad. Para sa mga daanan at atraksyon sa loob ng parke, buksan ang <a href="/park-map-and-attractions/">mapa ng Burnham Park</a>.</p>
+		</header>
+
+		<section aria-labelledby="mapa">
+			<h2 id="mapa">Mapa ng mga ruta</h2>
+			<p id="map-guide">Ipinapakita ng mapa ang relatibong puwesto ng limang lugar at ang pagkakasunod ng mga hintuan. Tantiyang direksiyon ito para sa pagpaplano. Iusog ang mapa pakaliwa o pakanan sa maliit na screen, o gamitin ang listahan sa ibaba.</p>
+			<figure>
+				<div class="map-scroll" role="region" tabindex="0" aria-label="Naiuusog na mapa ng Baguio City" aria-describedby="map-guide">
+					<svg class="route-map" width="932" height="610" viewBox="0 0 932 610" role="img" aria-labelledby="map-title map-description">
+						<title id="map-title">Limang ruta sa Baguio City at La Trinidad</title>
+						<desc id="map-description">Nasa hilaga ang La Trinidad, nasa gitna at kanluran ang sentro at Burnham, nasa silangan ang Mines View at Wright Park, at nasa timog-silangan ang Camp John Hay. Nasa ibaba ng mapa ang buong listahan ng mga hintuan.</desc>
+						<rect width="932" height="610" rx="18" fill="#eef3e7"/>
+						<path d="M26 198C110 64 184 111 245 26M8 149C70 36 135 54 188 12M511 77C596 82 630 58 680 9M693 154C777 110 822 129 919 79M510 567C655 530 771 607 929 533M633 445C739 398 843 473 926 416" fill="none" stroke="#d7e2cd" stroke-width="2"/>
+						<path d="M439 183C425 206 464 209 477 235C496 281 550 262 579 290M539 422C581 449 561 466 620 485M197 413L197 428" fill="none" stroke="#a1b195" stroke-width="3" stroke-dasharray="4 8"/>
+						<path d="M510 164C562 148 592 159 629 196M305 344C317 344 325 347 345 360" fill="none" stroke="#b2bfa8" stroke-width="2" stroke-dasharray="3 8"/>
+						<g fill="#263b32" font-family="system-ui, sans-serif" font-size="16" font-weight="650">
+							<text x="39" y="204">BAGUIO CITY</text>
+							<text x="646" y="131">SILANGANG GULOD</text>
+							<text x="370" y="579">CAMP JOHN HAY / TIMOG-SILANGAN</text>
+							<text x="654" y="49">Hilaga</text>
+							<path d="M713 53v-27m-7 8 7-8 7 8" fill="none" stroke="#263b32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+						</g>
+						{routes.map((route, index) => (
+							<g transform={`translate(${route.map.x} ${route.map.y})`} font-family="system-ui, sans-serif">
+								<rect width="256" height="154" rx="14" fill="#fffdf8" stroke={route.color} stroke-width="1.5"/>
+								<rect x="12" y="12" width="28" height="28" rx="8" fill={route.color}/>
+								<text x="26" y="32" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">{index + 1}</text>
+								<text x="48" y="32" fill="#23332c" font-size="16" font-weight="700">{route.name}</text>
+								<path d="M26 62v66" stroke={route.color} stroke-width="2.5" stroke-dasharray="3 4" fill="none" />
+								{route.stops.map((stop, stopIndex) => (
+									<g transform={`translate(0 ${62 + stopIndex * 33})`}>
+										<circle cx="26" cy="0" r="7" fill={route.color} />
+										<text x="43" y="5" fill="#23332c" font-size="16">{stop.label}</text>
+									</g>
+								))}
+							</g>
+						))}
+					</svg>
+				</div>
+				<figcaption>Eskema ng mga lugar. Gamitin ang gabay ng bawat hintuan para sa mismong pasukan at direksiyon sa kalsada.</figcaption>
+			</figure>
+
+			<nav class="route-index" aria-label="Listahan ng limang ruta">
+				<ol>
+					{routes.map((route, index) => (
+						<li>
+							<a href={`#${route.id}`}>
+								<span class="route-number" style={`--route-color: ${route.color}`} aria-hidden="true">{index + 1}</span>
+								<span><strong>{route.name}</strong><small>{route.area} · {route.duration}</small></span>
+							</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		</section>
+
+		<section class="trip-notes" aria-labelledby="pagbiyahe-sa-lungsod">
+			<h2 id="pagbiyahe-sa-lungsod">Bago sumakay o magmaneho</h2>
+			<ul>
+				<li><strong>Oras.</strong> Ang mga bilang sa ruta ay tantiyang pangplano mula sa sentro ng Baguio. Magdagdag ng oras para sa pila at sakayan sa katapusan ng linggo o sa pista. Kung may tiket ka sa bus pauwi, maglaan ng hiwalay na oras para makabalik sa terminal.</li>
+				<li><strong>Jeepney at taxi.</strong> Magtanong sa pila kung saan bababa at saan sasakay pabalik. Ihanda ang maliliit na perang papel at isulat ang pangalan ng huling hintuan bago mawalan ng signal. Tingnan din ang <a href="/how-to-get-there/">gabay sa transportasyon sa Burnham Park</a>.</li>
+				<li><strong>Kalsada sa bundok at number coding.</strong> Kung nagmamaneho, tingnan ang <a href={sources.traffic}>mapa ng trapiko at coding ng lungsod</a> at ang <a href={sources.advisories}>mga abiso ng Baguio VISITA</a>. Kumpirmahin sa <a href={sources.roads}>DPWH</a> ang dadaanan at mga limitasyon sa sasakyan bago piliin ang Kennon Road o Marcos Highway. Kapag may pagsasara, sundin ang opisyal na itinalagang alternatibong daan.</li>
+				<li><strong>Ulan at hamog.</strong> Tingnan ang <a href={sources.weather}>PAGASA para sa Baguio City</a> bago umalis. Magdala ng sapatos na may kapit at patong na damit. Ilipat ang mga outdoor na hintuan kung makapal ang hamog o malakas ang ulan.</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="limang-ruta">
+			<h2 id="limang-ruta">Mga hintuan at oras ng biyahe</h2>
+			{routes.map((route, index) => (
+				<article id={route.id} class="route" style={`--route-color: ${route.color}`}>
+					<header class="route-heading">
+						<span class="route-number" aria-hidden="true">{index + 1}</span>
+						<div><h3>{route.name}</h3><p>{route.duration} · {route.mode}</p></div>
+					</header>
+					<p>{route.summary}</p>
+					<ol class="stops">
+						{route.stops.map((stop) => (
+							<li>
+								<h4><a href={stop.href}>{stop.name}</a></h4>
+								<p><strong>{stop.visit}</strong> sa lugar. {stop.leg}</p>
+								<p>{stop.detail}</p>
+							</li>
+						))}
+					</ol>
+					<p>{route.tip}</p>
+					<ul class="references" aria-label={`Sanggunian para sa ${route.name}`}>
+						{route.references.map((reference) => <li><a href={reference.href}>{reference.label}</a></li>)}
+					</ul>
+				</article>
+			))}
+		</section>
+
+		<section class="overnight" aria-labelledby="magdamag">
+			<h2 id="magdamag">Kung magpapalipas ng gabi sa Baguio</h2>
+			<p>Kung gabi ka darating at balak mong unahin ang Burnham Park kinabukasan, maghanap ng matutuluyan sa bahagi ng Kisad Road na malapit sa parke. Alamin ang oras ng check-in at kung puwedeng iwan ang bagahe. Tingnan ang <a href="/where-to-stay/">gabay sa mga lugar na matutuluyan</a> para makapaghambing.</p>
+			<div class="overnight-offer">
+				<h3>Baguio Burnham Suites</h3>
+				<p>Isang opsyon sa Kisad Road, malapit sa Burnham Park. Tingnan ang presyo at mga bakanteng kuwarto para sa petsa mo. Kumpirmahin sa hotel kung may paradahan kung magdadala ka ng sasakyan. Libre ang pagpasok sa Burnham Park. Hiwalay ang bayad sa upa ng bangka.</p>
+				<p id="hotel-disclosure"><strong>Link na may posibleng komisyon.</strong> Maaari kaming kumita ng komisyon kung magpareserba ka sa Trip.com gamit ang link na ito.</p>
+				<a class="stay-cta" href={hotelUrl} rel="sponsored" aria-describedby="hotel-disclosure">Tingnan ang presyo sa Trip.com</a>
+				<p>Kapag binuksan mo ang link, lilipat ka sa Trip.com. Maaaring makuha ng Trip.com ang IP address at impormasyon ng browser at device mo, at gumamit ng cookies upang matukoy kung saan nagmula ang reserbasyon. Sa Trip.com mo gagawin ang reserbasyon at pag-aasikaso ng pagbabago o pagkansela. Tingnan kung online o sa hotel ang bayad at kung ano ang patakaran sa pagkansela bago kumpirmahin.</p>
+				<ul class="overnight-policies">
+					<li><a href="/privacy/">Patakaran sa Privacy ng site na ito</a></li>
+					<li><a href="https://hk.trip.com/contents/service-guideline/privacy-policy.html?locale=en-HK">Privacy at cookies ng Trip.com</a></li>
+					<li><a href="https://hk.trip.com/contents/service-guideline/terms.html?locale=en_hk">Mga tuntunin ng Trip.com</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<section aria-labelledby="mga-tanong">
+			<h2 id="mga-tanong">Mga madalas itanong</h2>
+			<div class="questions">
+				{faqs.map((faq) => (
+					<details>
+						<summary>{faq.question}</summary>
+						<p>{faq.answer}</p>
+					</details>
+				))}
+			</div>
+		</section>
+	</div>
+</BaseLayout>
+
+<style>
+	.city-guide { padding-block: 2rem 4rem; }
+	.city-guide > section { margin-top: 2.75rem; min-width: 0; }
+	.city-guide :is(p, li) { overflow-wrap: anywhere; }
+	.city-guide a { color: #18543d; text-decoration: underline; text-underline-offset: .18em; }
+	.guide-intro { max-width: 51rem; }
+	.guide-intro nav { margin-bottom: 1rem; }
+	.guide-intro h1 { margin-bottom: 1rem; }
+	.city-guide h2 { margin-bottom: .75rem; }
+	.city-guide figure { margin-top: 1rem; }
+	.map-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #bacabb; border-radius: 1rem; background: #eef3e7; }
+	.route-map { display: block; width: 932px; min-width: 932px; max-width: none; height: 610px; }
+	figcaption { margin-top: .55rem; color: #41574d; font-size: .9375rem; }
+	.route-index { margin-top: 1.2rem; }
+	.route-index ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .7rem; }
+	.route-index a { display: flex; align-items: center; gap: .7rem; min-height: 3.25rem; padding: .65rem .85rem; border: 1px solid #cbd8cb; border-radius: .8rem; background: #fff; }
+	.route-index a:hover { background: #edf4ed; }
+	.route-index small { display: block; color: #40564d; font-size: .875rem; }
+	.route-number { display: inline-grid; place-items: center; flex: 0 0 1.8rem; width: 1.8rem; height: 1.8rem; border-radius: .45rem; background: var(--route-color); color: white; font-weight: 700; }
+	.trip-notes, .route, .questions details { border: 1px solid #cedbce; border-radius: 1rem; background: #fff; }
+	.trip-notes, .route { padding: clamp(1rem, 3vw, 1.75rem); }
+	.trip-notes ul { list-style: disc; padding-inline-start: 1.35rem; }
+	.trip-notes li + li { margin-top: .55rem; }
+	.route { margin-top: 1rem; border-inline-start: 4px solid var(--route-color); scroll-margin-top: 5rem; }
+	.route-heading { display: flex; align-items: flex-start; gap: .7rem; margin-bottom: .6rem; }
+	.route-heading p, .references { color: #40564d; }
+	.stops { list-style: decimal; padding-inline-start: 1.45rem; margin-block: 1rem; }
+	.stops li { padding-inline-start: .25rem; }
+	.stops li + li { margin-top: .8rem; }
+	.stops li::marker { color: var(--route-color); font-weight: 700; }
+	.stops h4 { font-size: 1.05rem; }
+	.references { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .65rem; font-size: .9375rem; }
+	.questions { display: grid; gap: .55rem; }
+	.questions summary { padding: .75rem 1rem; font-weight: 700; cursor: pointer; }
+	.questions p { padding: 0 1rem 1rem; }
+	.overnight { max-width: 51rem; }
+	.overnight-offer { margin-top: 1rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #cedbce; border-radius: 1rem; background: #fff; }
+	.overnight-offer > p { margin-block: .65rem; }
+	.city-guide a.stay-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 24rem;
+		min-height: 64px;
+		padding: .75rem 1rem;
+		border-radius: .65rem;
+		background: #18543d;
+		color: #fff;
+		font-size: 1.0625rem;
+		font-weight: 700;
+		line-height: 1.35;
+		text-align: center;
+		text-decoration: none;
+	}
+	.city-guide a.stay-cta:hover { background: #103a2b; text-decoration: underline; }
+	.city-guide a.stay-cta:focus-visible { outline: 3px solid #18543d; outline-offset: 3px; }
+	.overnight-policies { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+</style>
